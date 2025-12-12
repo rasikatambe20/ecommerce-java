@@ -1,0 +1,1370 @@
+/* =========================
+   Global / Base
+   ========================= */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafbf9; /* slightly off-white for softer look */
+  color: #24342f; /* global text color (dark greenish) */
+  line-height: 1.45;
+  -webkit-font-feature-settings: "liga" 1;
+}
+
+/* code font unchanged */
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* keep same semantic names but tidy values for production */
+.custom-bg {
+  background-color: #ffffff; /* clean white for cards */
+}
+
+.text-color {
+  color: #153729; /* stronger, readable dark green */
+}
+
+.border-color {
+  border-color: rgba(21, 55, 41, 0.15); /* soft green border tone */
+}
+
+.custom-bg-text {
+  color: #ffffff; /* white text on dark backgrounds */
+}
+
+/* brand / primary */
+.bg-color {
+  background-color: #154936; /* deep forest green - primary brand color */
+}
+
+/* small utility: subtle link styling */
+a {
+  color: #154936;
+  text-decoration: none;
+}
+a:hover {
+  color: #0f3b2d;
+  text-decoration: none;
+}
+
+/* =========================
+   Card & small reusable styles
+   ========================= */
+.rounded-card {
+  padding: 0.1em 0.1em 0.1em;
+  border-radius: 1.2rem;
+  box-shadow: 0 6px 16px rgba(16, 26, 21, 0.06); /* softer shadow */
+  background: #ffffff;
+}
+
+.form-card {
+  padding: 0.28em 0.28em 0.28em;
+  border-radius: 0.9rem;
+  box-shadow: 0 6px 14px rgba(16, 26, 21, 0.06);
+  background: #ffffff;
+}
+
+.card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  border: none;
+  background-clip: padding-box;
+}
+
+/* keep product hover subtle */
+.card:hover .product-card {
+  transform: translateY(-4px);
+}
+
+/* size button (unchanged class names) */
+.size-button {
+  min-width: 50px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(21, 73, 54, 0.06);
+  background: #fff;
+}
+.size-button.active {
+  border: 2px solid #ff4f7a; /* tasteful accent pink */
+  background-color: #fff0f5; /* light accent bg */
+}
+
+/* =========================
+   Pantaloons-Style Product Card
+   (Kept names intact; tuned values)
+   ========================= */
+
+.pantaloons-card,
+.pantaloons-card * {
+  box-sizing: border-box;
+}
+
+.pantaloons-card {
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 22px rgba(21, 37, 30, 0.06);
+  overflow: visible;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  min-height: 420px; /* gives consistent layout */
+}
+
+.pantaloons-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(21, 37, 30, 0.1);
+}
+
+/* Image Wrapper */
+.pantaloons-image-wrap {
+  background: linear-gradient(180deg, #fbfbfb, #ffffff);
+  border-radius: 1rem;
+  width: 100%;
+  height: 240px; /* slightly reduced so more room for text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.pantaloons-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  transition: transform 0.28s ease;
+}
+
+.pantaloons-card:hover .pantaloons-image {
+  transform: scale(1.03);
+}
+
+/* Top Left Badge */
+.pantaloons-badge {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  background: #f6c84c; /* warm yellow */
+  color: #162e23;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(21, 37, 30, 0.06);
+}
+
+/* Top Right Icons */
+.pantaloons-icons {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.pantaloons-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 10px rgba(21, 37, 30, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #154936;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.pantaloons-icon-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* Body Section */
+.pantaloons-body {
+  padding: 12px 12px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  overflow: visible;
+}
+
+/* Brand */
+.pantaloons-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2b3a32;
+  margin: 0;
+  padding: 0 6px;
+  letter-spacing: 0.6px;
+}
+
+/* Title */
+.pantaloons-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f2220;
+  line-height: 1.18;
+  margin: 0;
+  padding: 0 8px;
+  word-break: break-word;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* Subtitle / description */
+.pantaloons-sub {
+  font-size: 0.87rem;
+  color: #6b7b72; /* toned muted green */
+  margin: 0;
+  padding: 0 10px;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.25;
+  overflow: visible;
+}
+
+/* Price */
+.pantaloons-price {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0b1a18;
+  margin-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* responsive tweaks */
+@media (max-width: 1200px) {
+  .pantaloons-image-wrap {
+    height: 220px;
+  }
+  .pantaloons-title {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .pantaloons-card {
+    padding: 8px;
+    min-height: 380px;
+  }
+  .pantaloons-image-wrap {
+    height: 190px;
+  }
+  .pantaloons-title {
+    font-size: 0.98rem;
+  }
+}
+
+/* =========================
+   Category strip + pastel chips
+   (keeps class names same as before)
+   ========================= */
+
+/* =========================
+   Minor utilities (kept names)
+   ========================= */
+
+.text-muted {
+  color: #6b7b72 !important;
+}
+
+/* small rounded buttons for nav etc. (kept names) */
+.btn-outline-secondary {
+  color: #25493f;
+  border-color: rgba(21, 37, 30, 0.08);
+  background: #fff;
+}
+.btn-outline-secondary:hover {
+  background: rgba(21, 73, 54, 0.06);
+  border-color: rgba(21, 73, 54, 0.12);
+}
+
+/* footer small */
+footer {
+  color: #8a9b92;
+}
+
+/* keep form inputs neutral */
+input,
+textarea,
+select {
+  border-radius: 8px;
+  border: 1px solid rgba(21, 37, 30, 0.08);
+}
+
+/* small helper for centered containers used across the site */
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== HEADER & NAVBAR STYLING ===== */
+
+.header-shadow {
+  box-shadow: 0 4px 14px rgba(21, 37, 30, 0.05);
+  background-color: #ffffff;
+}
+
+.navbar-brand .brand-text {
+  font-size: 1.3rem;
+  letter-spacing: 0.3px;
+  color: #154936;
+}
+
+.text-highlight {
+  color: #f6c84c; /* warm yellow accent (same as product badge) */
+}
+
+.navbar-nav .nav-link {
+  font-size: 0.95rem;
+  color: #154936;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0f3b2d;
+  transform: translateY(-1px);
+}
+
+.navbar-nav .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-toggler {
+  border-color: transparent;
+}
+
+@media (max-width: 992px) {
+  .navbar-nav {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .navbar-brand .brand-text {
+    font-size: 1.15rem;
+  }
+}
+
+.navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #154936;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0f3b2d;
+  transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link svg {
+  transition: transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover svg {
+  transform: scale(1.15);
+}
+
+/* ===== Header / Nav polish ===== */
+.header-shadow {
+  box-shadow: 0 6px 20px rgba(21, 37, 30, 0.05);
+  background-color: #fff;
+}
+
+.brand-text {
+  font-size: 1.05rem;
+  color: #154936;
+  line-height: 1;
+}
+.brand-subtext {
+  font-size: 0.72rem;
+  color: rgba(21, 55, 41, 0.6);
+  margin-top: 2px;
+}
+
+/* highlight word (Clothing) */
+.text-highlight {
+  color: #f6c84c; /* warm yellow */
+}
+
+/* nav links */
+.navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #154936;
+  padding: 6px 8px;
+  transition: color 0.18s ease, transform 0.12s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0f3b2d;
+  transform: translateY(-2px);
+}
+
+/* cart badge (small rounded) */
+.cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: #8b4b00; /* brown-ish like your sample */
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* make icon slightly larger and consistent color */
+.navbar-nav .nav-link svg {
+  font-size: 1.05rem;
+  color: #154936;
+}
+
+/* responsive: hide small labels, make clickable area comfortable */
+@media (max-width: 768px) {
+  .navbar-nav .nav-link {
+    padding: 8px;
+  }
+}
+
+/* ===== header icon-only (fixed icons + hover tooltip) ===== */
+
+/* configurable icon size */
+:root {
+  --icon-size: 26px; /* change to 28px / 30px if you want larger icons */
+  --icon-color: #154936;
+  --tooltip-bg: rgba(21, 37, 30, 0.95);
+  --tooltip-text: #ffffff;
+  --tooltip-muted: rgba(255, 255, 255, 0.9);
+}
+
+/* container spacing (keeps header size same) */
+.header-icon-menu {
+  gap: 1.2rem;
+  align-items: center;
+}
+
+/* make link area comfortable but don't change header height */
+.icon-only-link {
+  width: 48px; /* comfortable clickable area */
+  height: 48px; /* keep header consistent */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  color: var(--icon-color);
+  text-decoration: none;
+  background: transparent;
+  border-radius: 8px;
+}
+
+/* fixed icon size, no scaling on hover */
+.icon-fixed-size svg {
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  color: var(--icon-color);
+  display: block;
+  line-height: 1;
+}
+
+/* cart badge (top-right of icon) */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  background: #b87100;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+}
+
+/* tooltip — initially hidden and non-blocking (absolute so layout not changed) */
+.icon-tooltip {
+  position: absolute;
+  top: -40px; /* appears above icon */
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(37, 55, 45, 0.95);
+  color: var(--tooltip-text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  box-shadow: 0 6px 18px rgba(12, 18, 12, 0.25);
+  z-index: 30;
+}
+
+/* small triangle below tooltip (optional) */
+.icon-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(37, 55, 45, 0.95);
+  width: 0;
+  height: 0;
+  display: block;
+}
+
+/* reveal tooltip on hover or focus (keyboard accessible) */
+.icon-only-link:hover .icon-tooltip,
+.icon-only-link:focus .icon-tooltip,
+.icon-only-link:active .icon-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* muted tooltip style option: if you want a muted (light) tooltip instead, add this class to the tooltip element */
+/* .icon-tooltip.muted { background: #fff; color: #154936; border: 1px solid rgba(21,37,30,0.06); } */
+
+/* reduce tooltip for small screens — or hide if you prefer */
+@media (max-width: 768px) {
+  .icon-tooltip {
+    display: none;
+  } /* keep mobile header compact */
+  .icon-only-link {
+    width: 44px;
+    height: 44px;
+  }
+  :root {
+    --icon-size: 24px;
+  }
+}
+
+/* small muted link used on login page */
+.login-forgot-link {
+  font-size: 0.85rem;
+  color: #6b7b72;
+  text-decoration: underline;
+}
+.login-forgot-link:hover {
+  color: #154936;
+  text-decoration: none;
+}
+
+.auth-background {
+  background-image: url("/public/assets/background_images.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-height: 100vh; /* full page height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* backdrop */
+.cart-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 1040;
+}
+.cart-drawer-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* drawer */
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 360px; /* adjust for desktop */
+  max-width: 95%;
+  background: var(--bs-body-bg, #fff);
+  box-shadow: -12px 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateX(110%);
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+/* open */
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+/* header/body/footer */
+.cart-drawer-header {
+  padding: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.cart-drawer-body {
+  padding: 12px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+.cart-drawer-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* item */
+.cart-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+  gap: 12px;
+}
+.cart-item-img img {
+  width: 72px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.placeholder-img {
+  width: 72px;
+  height: 56px;
+  background: #f2f2f2;
+  border-radius: 6px;
+}
+
+/* small responsive */
+@media (max-width: 576px) {
+  .cart-drawer {
+    width: 100%;
+  }
+}
+
+/* optional badge style (reuse your existing .cart-badge if defined) */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #dc3545;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Proceed to Buy button styling (black bg, white text) */
+.proceed-btn {
+  background: #000000 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+/* disabled */
+.proceed-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* press effect */
+.proceed-btn:active:not([disabled]) {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* tighten footer spacing on small screens */
+@media (max-width: 576px) {
+  .payment-logos-img {
+    height: 28px;
+  }
+  .cart-drawer {
+    width: 100%;
+  }
+}
+
+/* Clean, clear payment logos (no shadow, no card, just centered) */
+.payment-logos-simple {
+  max-width: 90%;
+  height: auto;
+  display: inline-block;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 4px 0;
+}
+
+/* Slightly reduce width on very small screens */
+@media (max-width: 576px) {
+  .payment-logos-simple {
+    max-width: 100%;
+  }
+}
+
+/* Header Close icon */
+.cart-close-btn {
+  color: #555;
+  transition: color 0.2s ease;
+}
+.cart-close-btn:hover {
+  color: #000;
+}
+
+/* Remove (trash) icon */
+.cart-remove-btn {
+  color: #dc3545;
+  transition: color 0.2s ease;
+}
+.cart-remove-btn:hover {
+  color: #a00000;
+  transform: scale(1.1);
+}
+
+.cart-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+}
+
+.cart-item-img img {
+  width: 64px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cart-remove-btn {
+  color: #dc3545;
+  transition: all 0.2s ease;
+}
+.cart-remove-btn:hover {
+  color: #a00000;
+  transform: scale(1.1);
+}
+
+/* Quantity controls */
+.qty-controls {
+  background: transparent;
+  border-radius: 6px;
+  padding: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+.qty-btn:hover {
+  background: rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+
+.qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* reuse previous styles for images and buttons */
+.cart-item-img img {
+  width: 64px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.placeholder-img {
+  width: 64px;
+  height: 56px;
+  background: #f2f2f2;
+  border-radius: 6px;
+}
+
+/* remove icon style */
+.cart-remove-btn {
+  color: #dc3545;
+  transition: all 0.2s ease;
+}
+.cart-remove-btn:hover {
+  color: #a00000;
+  transform: scale(1.05);
+}
+
+/* payment image simple */
+.payment-logos-simple {
+  max-width: 90%;
+  height: auto;
+  display: inline-block;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 4px 0;
+}
+
+/* --- drawer sizing & layout --- */
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 480px; /* wider for clearer layout */
+  max-width: 100%;
+  background: var(--bs-body-bg, #fff);
+  transform: translateX(110%);
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 640px) {
+  .cart-drawer {
+    width: 100%;
+  }
+}
+
+/* backdrop */
+.cart-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 1040;
+}
+.cart-drawer-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+/* header */
+.cart-drawer-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* body */
+.cart-drawer-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+/* each cart item as card */
+.cart-item-card {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.cart-item-inner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* thumbnail */
+.cart-item-thumb img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.placeholder-img {
+  width: 84px;
+  height: 84px;
+  background: #f2f2f2;
+  border-radius: 6px;
+}
+
+/* title & meta */
+.cart-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.cart-item-meta {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+}
+
+/* price & remove */
+.cart-item-price {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.cart-remove-btn {
+  color: #dc3545;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.cart-remove-btn:hover {
+  color: #a00000;
+  transform: scale(1.05);
+}
+
+/* quantity controls - larger & clearer */
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  font-size: 14px;
+}
+.qty-btn:hover {
+  background: rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+.qty-number {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* footer */
+.cart-drawer-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+
+/* payment logos simple */
+.payment-logos-simple {
+  max-width: 80%;
+  height: auto;
+  display: inline-block;
+  object-fit: contain;
+}
+
+/* totals row spacing */
+.totals-row {
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+/* proceed button */
+.proceed-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.proceed-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* small screen tweaks */
+@media (max-width: 576px) {
+  .cart-item-thumb img,
+  .placeholder-img {
+    width: 72px;
+    height: 72px;
+  }
+  .cart-drawer {
+    width: 100%;
+  }
+}
+
+/* heart filled color for active items */
+.icon-fixed-size svg {
+  font-size: 20px;
+}
+.heart-active svg,
+.icon-fixed-size .heart-active svg,
+.icon-fixed-size .heart-active {
+  color: #e83e8c;
+} /* pink */
+.icon-fixed-size svg {
+  color: inherit;
+}
+
+/* badge */
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #e83e8c;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Ensure consistent icon size and spacing */
+.header-icon-menu .nav-link {
+  font-size: 22px; /* bigger icons */
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.header-icon-menu .nav-link:hover {
+  color: #ff4f7a; /* highlight on hover */
+}
+
+.icon-fixed-size {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge,
+.wishlist-badge {
+  position: absolute;
+  top: 0px;
+  right: 6px;
+  background: #ff4f7a;
+  color: #fff;
+  font-size: 11px;
+  border-radius: 50%;
+  padding: 0px 5px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.navbar-nav .nav-item {
+  position: relative;
+}
+
+.icon-tooltip {
+  font-size: 10px;
+  color: #777;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* 🔥 Exclusive styling for wishlist badge (no overlap with cart) */
+.wishlist-only-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background-color: #ff4f7a; /* elegant pink */
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+/* ===== WISHLIST DRAWER (separate from cart styles) ===== */
+.wishlist-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease;
+  z-index: 1400;
+}
+.wishlist-backdrop.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wishlist-drawer {
+  position: fixed;
+  top: 0;
+  right: -520px; /* hidden by default */
+  height: 100%;
+  width: 520px; /* larger drawer */
+  max-width: 95%;
+  background: #fff;
+  box-shadow: -6px 0 28px rgba(20, 20, 30, 0.12);
+  transition: right 0.28s ease;
+  z-index: 1410;
+  display: flex;
+  flex-direction: column;
+}
+.wishlist-drawer.open {
+  right: 0;
+}
+
+.wishlist-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wishlist-close-btn {
+  color: #333;
+}
+
+.wishlist-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Empty state */
+.wishlist-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #666;
+}
+
+/* Item row */
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+/* thumbnail */
+.wishlist-thumb {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wishlist-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.wishlist-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f6f6f6;
+  border-radius: 8px;
+}
+
+/* middle info */
+.wishlist-info {
+  flex: 1;
+  cursor: pointer;
+}
+.wishlist-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 6px;
+}
+.wishlist-desc {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* right column: price + remove */
+.wishlist-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 90px;
+}
+.wishlist-price {
+  font-weight: 700;
+  color: #111;
+  font-size: 15px;
+}
+.wishlist-remove {
+  color: #e53935;
+}
+
+/* footer */
+.wishlist-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #f4f4f4;
+}
+
+/* Footer: professional look */
+.site-footer {
+  background: #ffffff;
+  color: #2b3a36; /* dark greenish text (match your theme) */
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+/* top area */
+.site-footer .footer-top {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* headings */
+.site-footer .footer-heading {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1f2b27;
+  margin-bottom: 0.75rem;
+}
+
+/* muted helper text */
+.site-footer .muted {
+  color: #6c7a73;
+}
+
+/* footer links */
+.site-footer .footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.site-footer .footer-links li {
+  margin-bottom: 0.5rem;
+}
+.site-footer .footer-links a {
+  color: #354b45;
+  text-decoration: none;
+}
+.site-footer .footer-links a:hover {
+  color: #0f9d58;
+  text-decoration: underline;
+}
+
+/* social icons */
+.site-footer .social-link {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f6f5;
+  color: #2b3a36;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.site-footer .social-link:hover {
+  transform: translateY(-3px);
+  background: #e9f2ef;
+}
+
+/* payment icons */
+.payment-logos .payment-icon {
+  font-size: 24px;
+  color: #7b8b85;
+}
+
+/* subscribe form */
+.site-footer .subscribe-form {
+  max-width: 420px;
+}
+.site-footer .subscribe-input {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+.site-footer .subscribe-btn {
+  background: #0f9d58;
+  border: none;
+  color: #fff;
+}
+.site-footer .subscribe-btn:hover {
+  background: #0c7d45;
+}
+
+/* bottom bar */
+.site-footer .footer-bottom {
+  background: #fafaf9;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  color: #58645f;
+}
+
+/* small link style */
+.site-footer .text-link {
+  color: #2b3a36;
+  text-decoration: none;
+}
+.site-footer .text-link:hover {
+  text-decoration: underline;
+}
+
+/* responsive tweaks */
+@media (max-width: 767px) {
+  .site-footer .footer-top {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .site-footer .payment-logos {
+    margin-top: 0.5rem;
+  }
+}

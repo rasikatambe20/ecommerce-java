@@ -1,0 +1,144 @@
+/* src/css/ViewAllCustomers.css */
+
+/* card container adjustments */
+.customers-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* search */
+.search-input-wrapper {
+  position: relative;
+  width: 320px;
+  max-width: 40vw;
+}
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+.search-input {
+  padding-left: 36px;
+  height: 36px;
+}
+
+/* grid of customer cards */
+.customers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* single customer card */
+.customer-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 6px 14px rgba(13, 46, 37, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* header row */
+.customer-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.avatar-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f2f6f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(21, 73, 54, 0.06);
+}
+.avatar-initials {
+  color: #154936;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.customer-meta {
+  flex: 1;
+  min-width: 0;
+}
+.customer-name {
+  font-weight: 700;
+  color: #123e2a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.customer-email {
+  color: #6c757d;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* small badge on the right */
+.customer-badge {
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 14px;
+  background: rgba(21, 73, 54, 0.06);
+  color: #154936;
+  font-weight: 700;
+}
+
+/* body rows */
+.customer-body .info-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.customer-body .label {
+  width: 88px;
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+.customer-body .value {
+  flex: 1;
+  font-weight: 600;
+}
+.address-muted {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* footer */
+.customer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.03);
+  padding-top: 10px;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+.card-actions .btn {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* small responsive tweaks */
+@media (max-width: 480px) {
+  .search-input-wrapper {
+    width: 100%;
+    max-width: none;
+  }
+  .search-input {
+    width: 100%;
+  }
+}

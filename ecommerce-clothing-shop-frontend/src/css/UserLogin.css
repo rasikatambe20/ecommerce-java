@@ -1,0 +1,137 @@
+/* ================================
+   UserLogin.css
+   Polished, medium-width login card
+   ================================ */
+
+.auth-background {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 50px;
+  padding-bottom: 60px;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ------------------------------
+   Card layout
+   ------------------------------ */
+.user-login-card {
+  width: 100%;
+  max-width: 36rem; /* 576px — cleaner, balanced */
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(21, 37, 30, 0.05);
+  box-shadow: 0 16px 40px rgba(16, 24, 20, 0.07);
+  transition: box-shadow 160ms ease, transform 120ms ease;
+}
+
+.user-login-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 52px rgba(16, 24, 20, 0.09);
+}
+
+/* ------------------------------
+   Header
+   ------------------------------ */
+.user-login-card .card-header {
+  background: #154936 !important;
+  color: #ffffff !important;
+  padding: 16px 18px !important;
+  border-bottom: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.user-login-card .card-header .card-title {
+  color: #ffffff !important;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+
+/* ------------------------------
+   Body
+   ------------------------------ */
+.user-login-card .card-body {
+  padding: 28px 26px;
+  color: #16392f;
+  background: #ffffff;
+}
+
+.user-login-card .form-label {
+  font-weight: 700;
+  color: #153729;
+}
+
+/* ------------------------------
+   Inputs
+   ------------------------------ */
+.user-login-card .form-control {
+  height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(21, 37, 30, 0.08);
+  background: #fff;
+  color: #16392f;
+  box-shadow: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.user-login-card .form-control:focus {
+  border-color: #154936;
+  box-shadow: 0 0 0 2px rgba(21, 73, 54, 0.15);
+}
+
+.user-login-card .form-control::placeholder {
+  color: rgba(21, 37, 30, 0.45);
+}
+
+/* ------------------------------
+   Button
+   ------------------------------ */
+.user-login-card .btn.bg-color {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.user-login-card .btn.bg-color:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(21, 73, 54, 0.12);
+}
+
+/* Forgot password link */
+.user-login-card .small.text-muted {
+  text-decoration: underline;
+  cursor: pointer;
+  color: rgba(21, 37, 30, 0.7);
+}
+
+/* ------------------------------
+   Responsive
+   ------------------------------ */
+@media (max-width: 992px) {
+  .user-login-card {
+    max-width: 90%;
+  }
+  .user-login-card .card-body {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-login-card {
+    max-width: 95%;
+  }
+  .user-login-card .card-body {
+    padding: 20px;
+  }
+}

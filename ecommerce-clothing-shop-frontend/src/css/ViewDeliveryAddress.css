@@ -1,0 +1,91 @@
+/* Page header */
+.address-header {
+  background: #154936; /* dark green */
+  color: #fff;
+  padding: 18px 28px;
+  border-radius: 6px 6px 0 0;
+  margin-bottom: 8px;
+}
+
+/* Add address button */
+.add-address-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.add-address-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* Card */
+.address-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 170px;
+}
+
+.address-title {
+  font-weight: 700;
+  color: #154936;
+  margin-bottom: 4px;
+}
+
+.address-sub {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* status badge */
+.status-badge {
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.status-badge.badge-active {
+  background: #e6f4ea;
+  color: #0a7a3b;
+  border: 1px solid rgba(10, 122, 59, 0.06);
+}
+.status-badge.badge-inactive {
+  background: #fff3e0;
+  color: #7a4b00;
+  border: 1px solid rgba(122, 75, 0, 0.06);
+}
+
+/* coordinates */
+.coord-value {
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+}
+
+/* delete icon button */
+.delete-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c0392b;
+  border: 1px solid rgba(192, 57, 43, 0.08);
+  background: #fff;
+}
+.delete-icon-btn:hover {
+  background: #fff5f5;
+}
+
+/* responsive tweaks */
+@media (max-width: 767px) {
+  .address-header {
+    padding: 14px;
+  }
+  .address-card {
+    min-height: 160px;
+  }
+}

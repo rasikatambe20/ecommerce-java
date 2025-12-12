@@ -1,0 +1,82 @@
+/* AddCategory.css - scoped styles so global dashboard/header rules won't bleed here */
+
+/* page background remains your auth-background, but ensure card centered */
+.addcategory-page {
+  min-height: calc(100vh - 120px); /* adjust so header area accounted for */
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+/* card size and visual */
+.addcategory-card {
+  width: 380px; /* same look as screenshot */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(16, 24, 20, 0.08);
+  border: 1px solid rgba(21, 37, 30, 0.04);
+  background: #fff; /* ensure card is white */
+}
+
+/* header: keep brand green but lighter text visibility */
+.addcategory-card-header {
+  background: #153729; /* deep green - consistent with site */
+  color: #ffffff;
+  padding: 14px 18px;
+  border-bottom: none;
+}
+
+/* title centered and bold */
+.addcategory-card-header .card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* body spacing */
+.addcategory-card .card-body {
+  padding: 18px;
+  color: #16392f;
+}
+
+/* inputs */
+.addcategory-card .form-control {
+  border-radius: 8px;
+  border: 1px solid rgba(21, 37, 30, 0.06);
+  height: 44px;
+  padding: 8px 12px;
+}
+
+/* text area slightly taller */
+.addcategory-card textarea.form-control {
+  min-height: 96px;
+  height: auto;
+  padding: 10px 12px;
+}
+
+/* button */
+.addcategory-card .btn.bg-color {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* responsive: reduce width on small screens */
+@media (max-width: 576px) {
+  .addcategory-card {
+    width: 92%;
+  }
+  .addcategory-card .card-body {
+    padding: 14px;
+  }
+}
+
+/* if some global style set .card-header background in other CSS, ensure we override by specificity */
+.addcategory-card .card-header {
+  background: #153729 !important;
+  color: #fff !important;
+}

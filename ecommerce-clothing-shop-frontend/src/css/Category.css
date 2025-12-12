@@ -1,0 +1,169 @@
+/* =========================
+   Category Strip Styling
+   ========================= */
+
+.category-wrapper {
+  position: relative;
+  padding: 6px 0;
+}
+
+/* Viewport to keep 6 chips centered */
+.category-viewport {
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  padding: 0 56px; /* leaves room for arrows */
+}
+
+/* Horizontal strip */
+.category-strip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+  padding: 8px 6px;
+}
+
+/* Hide scrollbar visually */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Category Chip */
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 150px;
+  max-width: 220px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(21, 37, 30, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border: 1px solid rgba(21, 37, 30, 0.04);
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.category-chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(21, 37, 30, 0.08);
+}
+
+/* Professional active chip style */
+.category-chip-active {
+  background: #e9f8f1 !important; /* soft mint green background */
+  color: #0d5137 !important; /* elegant dark text */
+  border: 2px solid #15a36c !important; /* subtle brand accent border */
+  box-shadow: 0 6px 16px rgba(21, 163, 108, 0.1); /* soft glowing shadow */
+  transform: translateY(-2px); /* slight lift effect */
+}
+
+/* Chip content */
+.category-chip-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.category-chip-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-chip-sub {
+  font-size: 0.82rem;
+  color: rgba(21, 55, 41, 0.7);
+}
+
+/* Responsive tweaks */
+@media (max-width: 1200px) {
+  .category-viewport {
+    max-width: 980px;
+  }
+}
+@media (max-width: 992px) {
+  .category-viewport {
+    max-width: 760px;
+    padding: 0 36px;
+  }
+}
+@media (max-width: 768px) {
+  .category-viewport {
+    max-width: 100%;
+    padding: 0 12px;
+  }
+  .category-chip-sub {
+    display: none;
+  }
+  .category-chip {
+    min-width: 120px;
+  }
+}
+
+/* =========================
+   Arrow Buttons
+   ========================= */
+.category-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  color: #154936;
+  transition: all 0.2s ease;
+}
+
+.category-scroll-btn:hover {
+  background: #ff4f7a;
+  color: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.category-scroll-btn.left {
+  left: 8px;
+}
+.category-scroll-btn.right {
+  right: 8px;
+}
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+  .category-scroll-btn {
+    display: none;
+  }
+}
+
+/* Hide smoothly when not needed */
+.category-scroll-btn[style*="hidden"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.category-scroll-btn i {
+  font-size: 1.2rem;
+}

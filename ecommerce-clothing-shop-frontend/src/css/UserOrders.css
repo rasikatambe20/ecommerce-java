@@ -1,0 +1,50 @@
+/* Order grouping & cards */
+.orders-group-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* small white header feel */
+.orders-group-card .card-header {
+  background: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 12px 18px;
+}
+
+/* product card inside order */
+.order-product-card {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* order status badge */
+.order-status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.order-status-badge.badge-pending {
+  background: #ffd54f; /* yellow */
+  color: #3b2f00;
+}
+.order-status-badge.badge-other {
+  background: #e6f4ea;
+  color: #0a7a3b;
+}
+
+/* responsive spacing tweak */
+@media (max-width: 767px) {
+  .orders-group-card .card-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .orders-group-card .card-footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: right;
+  }
+}

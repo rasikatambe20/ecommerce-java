@@ -1,0 +1,101 @@
+/* UserProfile styling - matches site theme */
+.profile-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* header */
+.profile-header {
+  background: #154936; /* dark green matching your header */
+  color: #fff;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-actions .btn {
+  min-width: 92px;
+}
+
+/* body */
+.profile-body {
+  background: #fff;
+}
+
+.avatar-wrapper {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #f3f6f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.avatar-initials {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  background: #1f6147; /* darker green */
+  border-radius: 12px;
+}
+
+/* labels and values */
+.label {
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.value {
+  color: #222;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* address card & pills */
+.address-card {
+  background: #f9fbf9;
+  border: 1px solid rgba(21, 73, 54, 0.06);
+  border-radius: 8px;
+}
+
+.address-pill {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 8px 10px;
+  border-radius: 8px;
+  min-width: 140px;
+}
+
+/* footer */
+.profile-footer {
+  background: #f7f9f7;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* responsiveness */
+@media (max-width: 767px) {
+  .avatar-wrapper {
+    width: 96px;
+    height: 96px;
+  }
+  .header-actions .btn {
+    min-width: 72px;
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+}

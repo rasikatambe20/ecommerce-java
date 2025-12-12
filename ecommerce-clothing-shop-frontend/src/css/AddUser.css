@@ -1,0 +1,166 @@
+/* ================================
+   AddUserForm Scoped Styles (AddUser.css)
+   Prevents global .card/.form controls from leaking in
+   ================================ */
+
+/* Page wrapper (keeps .auth-background pink but centers the big card) */
+.adduser-page.auth-background {
+  min-height: calc(100vh - 110px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+/* Card override - restore white, rounded, soft shadow and full width control */
+.adduser-card,
+.form-card.adduser-card {
+  width: 100%;
+  max-width: 820px; /* matches your JSX maxWidth: 50rem (~800px) */
+  border-radius: 12px;
+  overflow: visible;
+  background: #ffffff;
+  border: 1px solid rgba(21, 37, 30, 0.04);
+  box-shadow: 0 12px 36px rgba(16, 24, 20, 0.06);
+  margin-bottom: 20px;
+}
+
+/* Card header - brand green + white title like your earlier auth cards */
+.adduser-card .card-header,
+.form-card.adduser-card .card-header {
+  background: #154936 !important; /* brand green */
+  color: #ffffff !important;
+  padding: 14px 18px !important;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header title styling */
+.adduser-card .card-header .card-title,
+.form-card.adduser-card .card-header .card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Card body spacing and text color */
+.adduser-card .card-body,
+.form-card.adduser-card .card-body {
+  padding: 22px;
+  color: #16392f;
+  background: #ffffff;
+}
+
+/* Form labels - stronger */
+.adduser-card .form-label,
+.form-card.adduser-card .form-label {
+  font-weight: 700;
+  color: #153729;
+}
+
+/* Inputs: restore soft rounded controls and focus rings */
+.adduser-card .form-control,
+.form-card.adduser-card .form-control {
+  height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(21, 37, 30, 0.06);
+  background: #fff;
+  color: #16392f;
+  box-shadow: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.adduser-card .form-control:focus,
+.form-card.adduser-card .form-control:focus {
+  border-color: #154936;
+  box-shadow: 0 0 0 2px rgba(21, 73, 54, 0.12);
+}
+
+/* Textareas */
+.adduser-card textarea.form-control,
+.form-card.adduser-card textarea.form-control {
+  min-height: 96px;
+  resize: vertical;
+  padding: 10px 12px;
+}
+
+/* Input group (password toggle) style fix */
+.adduser-card .input-group .input-group-text,
+.form-card.adduser-card .input-group .input-group-text {
+  border-left: none;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+}
+
+/* small helper text under inputs */
+.adduser-card .form-text,
+.form-card.adduser-card .form-text {
+  color: rgba(21, 37, 30, 0.6);
+  font-size: 0.88rem;
+}
+
+/* Centered submit button area */
+.adduser-card .btn.bg-color,
+.form-card.adduser-card .btn.bg-color {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.adduser-card .btn.bg-color:disabled,
+.form-card.adduser-card .btn.bg-color:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.adduser-card .btn.bg-color:hover,
+.form-card.adduser-card .btn.bg-color:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(21, 73, 54, 0.12);
+}
+
+/* Slight responsive tweaks - keep balanced spacing on small screens */
+@media (max-width: 992px) {
+  .adduser-card,
+  .form-card.adduser-card {
+    padding-left: 14px;
+    padding-right: 14px;
+    max-width: 92%;
+  }
+
+  .adduser-card .card-body,
+  .form-card.adduser-card .card-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .adduser-card,
+  .form-card.adduser-card {
+    max-width: 96%;
+  }
+}
+
+/* High-specificity overrides to defeat any global rules accidentally applied */
+.auth-background .adduser-card .card-header,
+.auth-background .form-card.adduser-card .card-header {
+  background: #154936 !important;
+  color: #fff !important;
+}
+
+/* If you used .form-card class in JSX, ensure this page's .form-card doesn't get global heavy rules */
+.adduser-card.form-card {
+  background: #fff !important;
+  border: 1px solid rgba(21, 37, 30, 0.04) !important;
+  box-shadow: 0 12px 36px rgba(16, 24, 20, 0.06) !important;
+}

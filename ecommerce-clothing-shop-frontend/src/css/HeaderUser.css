@@ -1,0 +1,124 @@
+/* HeaderUser.css - icon-only professional header for logged-in user */
+
+/* container UL */
+.header-user-icon-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* clickable icon button */
+.icon-only-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: transparent;
+  color: #154936;
+  font-size: 1.15rem;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: none;
+}
+
+/* hover and focus */
+.icon-only-link:hover,
+.icon-only-link:focus {
+  background: rgba(21, 73, 54, 0.07);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(18, 32, 28, 0.08);
+  outline: none;
+}
+
+/* icon size consistency */
+.icon-fixed-size {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* badges for cart and wishlist */
+.cart-badge,
+.wishlist-only-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  background: #ff4f7a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* tooltip styling */
+.icon-tooltip {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(21, 37, 30, 0.95);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 50;
+  box-shadow: 0 6px 18px rgba(12, 18, 12, 0.2);
+}
+
+.icon-only-link:hover .icon-tooltip,
+.icon-only-link:focus .icon-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* dropdown toggle same style */
+.dropdown-toggle::after {
+  display: none;
+}
+
+/* accessible focus ring */
+.icon-only-link:focus-visible {
+  outline: 3px solid rgba(21, 73, 54, 0.14);
+  outline-offset: 2px;
+}
+
+.icon-only-link:hover .fa-heart {
+  color: #ff4f7a !important;
+}
+.icon-only-link:hover .fa-shopping-basket {
+  color: #2a8c4d !important;
+}
+.icon-only-link:hover .fa-shopping-cart {
+  color: #0077ff !important;
+}
+
+/* responsive tweak for smaller screens */
+@media (max-width: 600px) {
+  .header-user-icon-menu {
+    gap: 0.9rem;
+  }
+  .icon-only-link {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
